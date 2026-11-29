@@ -120,20 +120,20 @@ Static routes provide reachability between the site LANs through the ISP router:
 #Troubleshoot
 1. show ip interface brief: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/10-interface.png">interface</a>
 
-2. show ip route static: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/03-Gateway_Routing_Table.png">1. Gateway</a>
-<a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/04-ISP-Routing-Table.png">2. ISP</a>
+2. show ip route static: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/03-Gateway_Routing_Table.png">1. Gateway</a>, 
+<a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/04-ISP-Routing-Table.png">2. ISP</a>, 
 <a href="https://github.com/Lakpa510/Three-Router_Static_Lab/blob/main/Screeshots/05-IT_Solution-Routing-Table.png">3. IT_Solution</a>
 3. ping (destination ip): <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/06-ping-success-to-loopback.png">ping</a>
-4. show vlan brief: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/08-switch1-vlan.png">1. switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/09-switch2-vlan.png">2. switch2</a>
-5. show interface trunk: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/11-switch1-interface.png">1. switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/12-switch2-interface.png">2. switch2</a>
+4. show vlan brief: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/08-switch1-vlan.png">1. switch1</a>, <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/09-switch2-vlan.png">2. switch2</a>
+5. show interface trunk: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/11-switch1-interface.png">1. switch1</a>, <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/12-switch2-interface.png">2. switch2</a>
 6. VoIP communication (endpoint number: 2001, 2002): <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/07-VoIP-Phone-Connection.png">voip connection</a>
 
 ##Route Summarization:
+- Gateway site: 192.168.0.0/24 and 192.168.1.0/24
+  summarized as 192.168.0.0/23
+- IT Solution site: 192.168.2.0/25 and 192.168.2.128/25
+  summarized as 192.168.2.0/24
 
-Static routing is configured on all three routers.
-Route summarization is used to reduce the number of routing entries:
-    • Gateway LAN summary: 192.168.0.0/23
-    • IT Solution LAN summary: 192.168.2.0/24
 
 🛠️ Lab Environment
 Simulator: Cisco Packet Tracer
