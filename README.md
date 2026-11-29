@@ -79,7 +79,7 @@ A Cisco Packet Tracer lab demonstrating static routing between two LAN sites thr
 
 ## Topology
 
-![Three-Router Static Routing Lab topology](topology.png)
+Three-Router Static Routing Lab topolog
 
 **Path:** Gateway Router → ISP Router → IT Solution Router
 
@@ -95,7 +95,6 @@ The Gateway site has Data and VoIP VLANs. The IT Solution site has Wired and Wir
 | Access switches | Connect local end devices | Access ports and trunks as configured |
 | End devices | PCs, VoIP phones, wireless clients, and other lab endpoints | Connected to the relevant site VLAN/LAN |
 
-> Add the actual LAN-facing interface names (for example, physical interfaces or subinterfaces) after checking your Packet Tracer configuration.
 
 ## IP addressing plan
 
@@ -127,7 +126,6 @@ The Gateway site has Data and VoIP VLANs. The IT Solution site has Wired and Wir
 | IT Solution | 2 | Wired LAN | `192.168.2.0/25` |
 | IT Solution | 3 | Wireless LAN | `192.168.2.128/25` |
 
-Configure switch access ports for the appropriate VLANs. If a router-on-a-stick design is used, configure the switch-to-router link as a trunk and use matching router subinterfaces and VLAN IDs.
 
 ## Static routing overview
 
@@ -138,21 +136,9 @@ Static routes provide reachability between the site LANs through the ISP router:
 - **ISP Router:** routes the Gateway LAN networks through `16.245.239.1` and the IT Solution LAN networks through `16.245.239.6`.
 - The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
 
-The exact static-route commands depend on the LAN interfaces and routing choices used in the lab. Add your actual `ip route` commands or router configuration files here so the README matches the working project.
-
-## Verification
-
-Use these commands on the routers and switches to check the configuration:
 
 ```
 ```
-show ip interface brief
-show ip route
-show running-config
-show vlan brief
-show interfaces trunk
-
-
 
 🛠️ Lab Environment
 Simulator: Cisco Packet Tracer
