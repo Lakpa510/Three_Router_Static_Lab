@@ -126,7 +126,8 @@ Static routes provide reachability between the site LANs through the ISP router:
 3. ping <ip_address><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/06-ping-success-to-loopback.png">ping</a>
 4. show vlan brief <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/08-switch1-vlan.png">switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/09-switch2-vlan.png">switch2</a>
 5. show interface trunk <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/11-switch1-interface.png">switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/12-switch2-interface.png">switch2</a>
-6. VoIP communication (2001, 2002)
+6. VoIP communication (2001, 2002) <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/07-VoIP-Phone-PhonepConnection.png">voip connection</a>
+
 
 ```
 ```
