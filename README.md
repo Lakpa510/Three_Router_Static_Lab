@@ -76,7 +76,7 @@ Network Architecture: Three-Router Enterprise Topology
 
 ⚠️ Disclaimer
 
-This project is developed for educational purposes and CCNP-level networking practice using Cisco Packet Tracer.
+This project is developed for educational purposes and CCNA-level networking practice using Cisco Packet Tracer.
 
 The WAN addresses are used in a simulated environment and do not represent an actual ISP-assigned public network deployment.
 
