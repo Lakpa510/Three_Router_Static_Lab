@@ -65,25 +65,6 @@ Point-to-point WAN connectivity.
 Static and default route configuration.
 Network verification and troubleshooting.
 
-# Three-Router Static Routing Lab
-
-A Cisco Packet Tracer lab demonstrating static routing between two LAN sites through an ISP router. The project includes VLAN-based LAN segmentation, WAN point-to-point links, an ISP loopback, and end-to-end connectivity testing.
-
-## Project objectives
-
-- Build a three-router topology with an ISP router between two sites.
-- Divide LAN traffic into VLANs for data, VoIP, wired, and wireless networks.
-- Configure IPv4 addressing and static routes.
-- Verify connectivity between the LANs and the ISP loopback.
-- Practise basic network troubleshooting and route verification.
-
-## Topology
-
-Three-Router Static Routing Lab topolog
-
-**Path:** Gateway Router → ISP Router → IT Solution Router
-
-The Gateway site has Data and VoIP VLANs. The IT Solution site has Wired and Wireless LANs. Both sites connect to the ISP router over separate `/30` WAN networks.
 
 ## Devices and interfaces
 
