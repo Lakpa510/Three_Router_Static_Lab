@@ -117,6 +117,13 @@ Static routes provide reachability between the site LANs through the ISP router:
 - **ISP Router:** routes the Gateway LAN networks through `16.245.239.1` and the IT Solution LAN networks through `16.245.239.6`.
 - The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
 
+#Troubleshoot
+1. show ip interface brief
+2. show ip route static
+3. ping <ip_address>
+4. show vlan brief
+5. show interface trunk
+6. VoIP communication (2001, 2002)
 
 ```
 ```
