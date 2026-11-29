@@ -118,8 +118,8 @@ Static routes provide reachability between the site LANs through the ISP router:
 - The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
 
 #Troubleshoot
-1. show ip interface brief
-2. show ip route static
+1. show ip interface brief 
+2. show ip route static ![Gateway](github.com/Lakpa510/Three_Router_Static_Lab/03-Gateway_Routing_Table.png)
 3. ping <ip_address>
 4. show vlan brief
 5. show interface trunk
