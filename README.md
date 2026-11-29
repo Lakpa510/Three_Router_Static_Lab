@@ -118,13 +118,14 @@ Static routes provide reachability between the site LANs through the ISP router:
 - The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
 
 #Troubleshoot
-1. show ip interface brief 
+1. show ip interface brief <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/10-interface.png">interface</a>
+
 2. show ip route static <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/03-Gateway_Routing_Table.png">Gateway</a>
 <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/04-ISP-Routing-Table.png">ISP</a>
 <a href="https://github.com/Lakpa510/Three-Router_Static_Lab/blob/main/Screeshots/05-IT_Solution-Routing-Table.png">IT_Solution</a>
 3. ping <ip_address><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/06-ping-success-to-loopback.png">ping</a>
 4. show vlan brief <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/08-switch1-vlan.png">switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/09-switch2-vlan.png">switch2</a>
-5. show interface trunk
+5. show interface trunk <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/11-switch1-trunk.png">switch1</a><a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/12-switch2-trunk.png">switch2</a>
 6. VoIP communication (2001, 2002)
 
 ```
