@@ -70,10 +70,10 @@ Network verification and troubleshooting.
 
 | Device | Role | Interface / connection |
 |---|---|---|
-| Gateway Router | Gateway site router | `S0/1/0` to ISP Router; LAN/VLAN interfaces as configured |
-| ISP Router | WAN transit router | `S0/1/0` to Gateway Router; `S0/1/1` to IT Solution Router; `Loopback0` |
-| IT Solution Router | IT Solution site router | `S0/1/1` to ISP Router; LAN/VLAN interfaces as configured |
-| Access switches | Connect local end devices | Access ports and trunks as configured |
+| Gateway Router (2811)| Gateway site router | `S0/1/0` to ISP Router; LAN/VLAN interfaces as configured |
+| ISP Router (4331)| WAN transit router | `S0/1/0` to Gateway Router; `S0/1/1` to IT Solution Router; `Loopback0` |
+| IT Solution Router (4331) | IT Solution site router | `S0/1/1` to ISP Router; LAN/VLAN interfaces as configured |
+| Access switches (2960) | Connect local end devices | Access ports and trunks as configured |
 | End devices | PCs, VoIP phones, wireless clients, and other lab endpoints | Connected to the relevant site VLAN/LAN |
 
 
@@ -83,38 +83,38 @@ Network verification and troubleshooting.
 
 | Site | VLAN | Purpose | Network | Default gateway |
 |---|---:|---|---|---|
-| Gateway | 3 | VoIP | `192.168.0.0/24` | `192.168.0.1` |
-| Gateway | 2 | Data | `192.168.1.0/24` | `192.168.1.1` |
-| IT Solution | 2 | Wired LAN | `192.168.2.0/25` | `192.168.2.1` |
-| IT Solution | 3 | Wireless LAN | `192.168.2.128/25` | `192.168.2.254` |
+| Gateway (2811)| 3 | VoIP | `192.168.0.0/24` | `192.168.0.1` |
+| Gateway (2811)| 2 | Data | `192.168.1.0/24` | `192.168.1.1` |
+| IT Solution (4331)| 2 | Wired LAN | `192.168.2.0/25` | `192.168.2.1` |
+| IT Solution (4331)| 3 | Wireless LAN | `192.168.2.128/25` | `192.168.2.254` |
 
 ### WAN and loopback
 
 | Device | Interface | IP address | Subnet mask | Network |
 |---|---|---|---|---|
-| Gateway Router | `S0/1/0` | `16.245.239.1` | `255.255.255.252` | `16.245.239.0/30` |
-| ISP Router | `S0/1/0` | `16.245.239.2` | `255.255.255.252` | `16.245.239.0/30` |
-| ISP Router | `S0/1/1` | `16.245.239.5` | `255.255.255.252` | `16.245.239.4/30` |
-| IT Solution Router | `S0/1/1` | `16.245.239.6` | `255.255.255.252` | `16.245.239.4/30` |
-| ISP Router | `Loopback0` | `1.1.1.1` | `255.255.255.255` | `1.1.1.1/32` |
+| Gateway Router(2811) | `S0/1/0` | `16.245.239.1` | `255.255.255.252` | `16.245.239.0/30` |
+| ISP Router(2811) | `S0/1/0` | `16.245.239.2` | `255.255.255.252` | `16.245.239.0/30` |
+| ISP Router (4331)| `S0/1/1` | `16.245.239.5` | `255.255.255.252` | `16.245.239.4/30` |
+| IT Solution Router (4331)| `S0/1/1` | `16.245.239.6` | `255.255.255.252` | `16.245.239.4/30` |
+| ISP Router (4331) | `Loopback0` | `1.1.1.1` | `255.255.255.255` | `1.1.1.1/32` |
 
 ## VLAN overview
 
 | Site | VLAN | Purpose | Subnet |
 |---|---:|---|---|
-| Gateway | 2 | Data | `192.168.1.0/24` |
-| Gateway | 3 | VoIP | `192.168.0.0/24` |
-| IT Solution | 2 | Wired LAN | `192.168.2.0/25` |
-| IT Solution | 3 | Wireless LAN | `192.168.2.128/25` |
+| Gateway(2811) | 2 | Data | `192.168.1.0/24` |
+| Gateway(2811) | 3 | VoIP | `192.168.0.0/24` |
+| IT Solution (4331)| 2 | Wired LAN | `192.168.2.0/25` |
+| IT Solution (4331)| 3 | Wireless LAN | `192.168.2.128/25` |
 
 
 ## Static routing overview
 
 Static routes provide reachability between the site LANs through the ISP router:
 
-- **Gateway Router:** routes to the IT Solution networks through the ISP Router at `16.245.239.2`.
-- **IT Solution Router:** routes to the Gateway networks through the ISP Router at `16.245.239.5`.
-- **ISP Router:** routes the Gateway LAN networks through `16.245.239.1` and the IT Solution LAN networks through `16.245.239.6`.
+- **Gateway Router(2811):** routes to the IT Solution networks through the ISP Router at `16.245.239.2`.
+- **IT Solution Router(4331):** routes to the Gateway networks through the ISP Router at `16.245.239.5`.
+- **ISP Router(4331):** routes the Gateway LAN networks through `16.245.239.1` and the IT Solution LAN networks through `16.245.239.6`.
 - The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
 
 #Troubleshoot
