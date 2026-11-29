@@ -119,7 +119,7 @@ Static routes provide reachability between the site LANs through the ISP router:
 
 #Troubleshoot
 1. show ip interface brief 
-2. show ip route static ![Gateway](github.com/Lakpa510/Three_Router_Static_Lab/Screenshots/03-Gateway_Routing_Table.png)
+2. show ip route static ![Gateway](https://github.com/Lakpa510/Three_Router_Static_Lab/Screenshots/03-Gateway_Routing_Table.png)
 3. ping <ip_address>
 4. show vlan brief
 5. show interface trunk
