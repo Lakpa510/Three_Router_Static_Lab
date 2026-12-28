@@ -1,5 +1,5 @@
 <div align="center">
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,55:0EA5E9,100:22C55E&height=220&section=header&text=Three%20Router%20Static%20Lab&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Enterprise%20Network%20Lab%20%7C%20Static%20Routing%20%26%20VLANs&descAlignY=58&descSize=20" width="100%"/>
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,55:0EA5E9,100:22C55E&height=220&section=header&text=Three%20Router%20Static%20Lab&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Enterprise%20Network%20Lab%20%7C%20Static%20Routing%20%26%20VLANs&descAlignY=58&descSize=20" width="100%"/>
 
 <img src="https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white"/>
