@@ -31,6 +31,18 @@ Two sites — **Gateway** and **IT Solution** — each run their own VLAN-segmen
                      static routes to both sites
 ```
 
+<div align="center">
+
+<img src="./Screeshots/01-topology.png" width="760" alt="Three-router static lab topology in Cisco Packet Tracer"/>
+
+*Lab topology — Gateway, ISP, and IT Solution sites.*
+
+<img src="./Screeshots/02-Logical-Topology.jpeg" width="760" alt="Logical topology of the three-router static lab"/>
+
+*Logical topology.*
+
+</div>
+
 ## 🎯 Project Objectives
 
 - Design a three-router enterprise network
@@ -141,11 +153,11 @@ ping <destination-ip>
 
 <div align="center">
 
-<img src="./Screeshots/ping%20test.png" width="760" alt="End-to-end ping test across the three-router static lab"/>
+<img src="./Screeshots/06-ping-success-to-loopback.png" width="760" alt="Successful ping to the ISP loopback 1.1.1.1 with 0 percent loss"/>
 
-*End-to-end ping test — site to site through the ISP router.*
+*Ping to the ISP loopback `1.1.1.1` — 4 sent, 4 received, 0% loss.*
 
-<img src="./Screeshots/interface%20summary.png" width="760" alt="Interface summary showing interface status and IP addresses"/>
+<img src="./Screeshots/10-interface.png" width="760" alt="Interface summary showing interface status and IP addresses"/>
 
 *Interface summary — status and addressing at a glance.*
 
@@ -158,41 +170,37 @@ ping <destination-ip>
 
 <div align="center">
 
-<img src="./Screeshots/Gateway%20route.png" width="680" alt="Gateway router static and default routes"/>
+<img src="./Screeshots/03-Gateway_Routing_Table.png" width="680" alt="Gateway router routing table with default route"/>
 
-*Gateway Router — default route toward the ISP.*
+*Gateway Router — routing table with default route toward the ISP.*
 
-<img src="./Screeshots/ISP%20Route.png" width="680" alt="ISP router static routes to both sites"/>
+<img src="./Screeshots/04-ISP-Routing-Table.png" width="680" alt="ISP router routing table with static routes to both sites"/>
 
 *ISP Router — static routes to both sites.*
 
-<img src="./Screeshots/IT_Solution%20Route.png" width="680" alt="IT Solution router default route"/>
+<img src="./Screeshots/05-IT-Solution-Routing-Table.png" width="680" alt="IT Solution router routing table with default route"/>
 
-*IT Solution Router — default route toward the ISP.*
+*IT Solution Router — routing table with default route toward the ISP.*
 
-<img src="./Screeshots/switch1%20vlan.png" width="680" alt="Switch 1 VLAN brief output"/>
+<img src="./Screeshots/08-switch1-vlan.png" width="680" alt="Switch 1 VLAN brief output"/>
 
 *Switch 1 — VLANs.*
 
-<img src="./Screeshots/switch1%20trunk.png" width="680" alt="Switch 1 trunk interface output"/>
+<img src="./Screeshots/11-switch1-interface.png" width="680" alt="Switch 1 interface and trunk output"/>
 
-*Switch 1 — 802.1Q trunk.*
+*Switch 1 — interfaces / trunk.*
 
-<img src="./Screeshots/switch2%20vlan.png" width="680" alt="Switch 2 VLAN brief output"/>
+<img src="./Screeshots/09-switch2-vlan.png" width="680" alt="Switch 2 VLAN brief output"/>
 
 *Switch 2 — VLANs.*
 
-<img src="./Screeshots/switch2%20trunk.png" width="680" alt="Switch 2 trunk interface output"/>
+<img src="./Screeshots/12-switch2-interface.png" width="680" alt="Switch 2 interface and trunk output"/>
 
-*Switch 2 — 802.1Q trunk.*
+*Switch 2 — interfaces / trunk.*
 
-<img src="./Screeshots/voip%20connection.png" width="680" alt="VoIP phone call connected between endpoints 2001 and 2002"/>
+<img src="./Screeshots/07-VoIP-Phone-Connection.png" width="680" alt="VoIP phone call connected between endpoints 2001 and 2002"/>
 
 *VoIP call connected (extensions 2001 ↔ 2002).*
-
-<img src="./Screeshots/wired%20and%20wireless%20end%20devices.png" width="680" alt="Wired and wireless end devices at the IT Solution site"/>
-
-*IT Solution site — wired and wireless end devices.*
 
 </div>
 
@@ -203,7 +211,7 @@ ping <destination-ip>
 ```text
 ├── configurations/     Router and switch configuration files
 ├── Docs/               IPv4 addressing and VLAN design document
-├── Screeshots/         Verification screenshots (ping, routes, VLANs, trunks, VoIP)
+├── Screeshots/         Topology and verification screenshots (numbered 01–12)
 ├── Topology/           Packet Tracer lab file (.pkt)
 └── README.md
 ```
