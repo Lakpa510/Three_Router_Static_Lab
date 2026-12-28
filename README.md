@@ -1,159 +1,245 @@
-# Three_Router_Static_Lab
-Enterprise network lab using Cisco 2811, 4331 routers and Packet Tracer. Demonstrates VLAN segmentation, Router-on-a-Stick, IPv4 subnetting, serial WAN connectivity, static routing, route summarization, and end-to-end network troubleshooting.
+<div align="center">
 
-🌐 Three Router Enterprise Network Lab
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,55:0EA5E9,100:22C55E&height=220&section=header&text=Three%20Router%20Static%20Lab&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Enterprise%20Network%20Lab%20%7C%20Static%20Routing%20%26%20VLANs&descAlignY=58&descSize=20" width="100%"/>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Cisco-2811_Router-049FD9?logo=cisco&logoColor=white" />
-<img src="https://img.shields.io/badge/Level-CCNA-blue" />
-<img src="https://img.shields.io/badge/Simulator-Packet_Tracer-0086D1" />
-<img src="https://img.shields.io/badge/Routing-Static_Routing-green" />
-<img src="https://img.shields.io/badge/Network-IPv4-orange" />
-</p>
+<img src="https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white"/>
+<img src="https://img.shields.io/badge/CCNA-Routing%20%26%20Switching-0B1220?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Routing-Static-14532D?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Network-IPv4-0369A1?style=for-the-badge"/>
 
-<p align="center">
-<b>A practical Cisco networking lab demonstrating enterprise network architecture, VLAN segmentation, router-on-a-stick, WAN connectivity, static routing, and end-to-end communication.</b>
-</p>
+**VLAN segmentation · Router-on-a-Stick · Serial WAN · Static & default routing · Route summarization**
 
-📌 Project Overview
+</div>
 
-This project demonstrates the design, configuration, and implementation of a three-router enterprise network using Cisco 2811, 4331 routers in Cisco Packet Tracer.
+---
 
-<b>The network consists of three routers</b>:
+## 📌 Project Overview
 
-<b>Gateway Router</b>: Provides connectivity for VoIP and Data networks.
-<b>ISP Router</b>: Acts as the intermediate WAN router and provides a loopback interface for connectivity testing.
-<b>IT Solution Router</b>: Provides connectivity for Wired LAN and Wireless LAN networks.
+A three-router enterprise network designed, configured, and verified in **Cisco Packet Tracer** (Cisco 2811 and 4331 routers).
 
-The project focuses on practical networking concepts relevant to CCNP Enterprise studies and real-world network engineering.
+Two sites — **Gateway** and **IT Solution** — each run their own VLAN-segmented LANs and connect through an **ISP router** over point-to-point serial WAN links. The edge routers use **default routes** toward the ISP, while the ISP router holds **static routes** back to each site's LANs, giving full end-to-end reachability between data, VoIP, wired, and wireless networks.
 
-🎯 Project Objectives
-Design a three-router enterprise network.
-Implement IPv4 addressing and subnetting.
-Configure VLAN-based network segmentation.
-Implement Router-on-a-Stick architecture.
-Configure IEEE 802.1Q trunking.
-Establish point-to-point serial WAN connectivity.
-Configure static and default routing.
-Implement route summarization.
-Verify end-to-end network connectivity.
-Practice network troubleshooting using Cisco IOS commands.
+```text
+  Gateway Site                 ISP                   IT Solution Site
+ ┌─────────────┐          ┌───────────┐          ┌──────────────────┐
+ │ VLAN 2 Data │          │           │          │ VLAN 2 Wired LAN │
+ │ VLAN 3 VoIP │──S0/1/0──┤  ISP      ├──S0/1/1──┤ VLAN 3 Wireless  │
+ │ 2811 Router │  /30 WAN │ 4331      │  /30 WAN │ 4331 Router      │
+ └─────────────┘          │ Lo0       │          └──────────────────┘
+   default route ────────►│ 1.1.1.1   │◄──────── default route
+                          └───────────┘
+                     static routes to both sites
+```
 
+## 🎯 Project Objectives
 
-⚙️ Technologies & Concepts
-Technology	Implementation
-IPv4	Addressing and subnetting
-VLAN	Layer 2 segmentation
-IEEE 802.1Q	VLAN trunking
-Router-on-a-Stick	Inter-VLAN routing
-Serial WAN	Point-to-point connectivity
-Static Routing	Manual route configuration
-Default Routing	Gateway of last resort
-Route Summarization	Reduced routing entries
-Loopback Interface	Connectivity testing
-Cisco IOS	Router and switch configuration
+- Design a three-router enterprise network
+- Implement IPv4 addressing and subnetting
+- Configure VLAN-based network segmentation
+- Implement Router-on-a-Stick (inter-VLAN routing)
+- Configure IEEE 802.1Q trunking
+- Establish point-to-point serial WAN connectivity
+- Configure static and default routing
+- Implement route summarization
+- Verify end-to-end connectivity and troubleshoot with Cisco IOS commands
 
-📚 Learning Outcomes
+## ⚙️ Technologies & Concepts
 
-Through this project, I practiced:
+| Technology | Implementation |
+|---|---|
+| IPv4 addressing | Subnetting across LANs and /30 WAN links |
+| VLAN | Layer 2 segmentation (Data, VoIP, Wired, Wireless) |
+| IEEE 802.1Q | VLAN trunking to the routers |
+| Router-on-a-Stick | Inter-VLAN routing |
+| Serial WAN | Point-to-point connectivity between sites |
+| Static routing | Manual routes on the ISP router |
+| Default routing | Gateway of last resort on both edge routers |
+| Route summarization | Fewer routing-table entries |
+| Loopback interface | Connectivity testing target (`1.1.1.1/32`) |
 
-Enterprise network design and implementation.
-Cisco router and switch configuration.
-VLAN segmentation and inter-VLAN routing.
-IPv4 subnetting and route summarization.
-Point-to-point WAN connectivity.
-Static and default route configuration.
-Network verification and troubleshooting.
-
-
-## Devices and interfaces
+## 🖥️ Devices and Interfaces
 
 | Device | Role | Interface / connection |
 |---|---|---|
-| Gateway Router (2811)| Gateway site router | `S0/1/0` to ISP Router; LAN/VLAN interfaces as configured |
-| ISP Router (4331)| WAN transit router | `S0/1/0` to Gateway Router; `S0/1/1` to IT Solution Router; `Loopback0` |
-| IT Solution Router (4331) | IT Solution site router | `S0/1/1` to ISP Router; LAN/VLAN interfaces as configured |
-| Access switches (2960) | Connect local end devices | Access ports and trunks as configured |
-| End devices | PCs, VoIP phones, wireless clients, and other lab endpoints | Connected to the relevant site VLAN/LAN |
+| Gateway Router (2811) | Gateway site router | `S0/1/0` to ISP Router; LAN/VLAN subinterfaces |
+| ISP Router (4331) | WAN transit router | `S0/1/0` to Gateway; `S0/1/1` to IT Solution; `Loopback0` |
+| IT Solution Router (4331) | IT Solution site router | `S0/1/1` to ISP Router; LAN/VLAN subinterfaces |
+| Access switches (2960) | Connect local end devices | Access ports and 802.1Q trunks |
+| End devices | PCs, VoIP phones, wireless clients | Connected to the relevant site VLAN |
 
-
-## IP addressing plan
+## 🔢 IP Addressing Plan
 
 ### LANs and VLANs
 
 | Site | VLAN | Purpose | Network | Default gateway |
 |---|---:|---|---|---|
-| Gateway (2811)| 3 | VoIP | `192.168.0.0/24` | `192.168.0.1` |
-| Gateway (2811)| 2 | Data | `192.168.1.0/24` | `192.168.1.1` |
-| IT Solution (4331)| 2 | Wired LAN | `192.168.2.0/25` | `192.168.2.1` |
-| IT Solution (4331)| 3 | Wireless LAN | `192.168.2.128/25` | `192.168.2.254` |
+| Gateway (2811) | 3 | VoIP | `192.168.0.0/24` | `192.168.0.1` |
+| Gateway (2811) | 2 | Data | `192.168.1.0/24` | `192.168.1.1` |
+| IT Solution (4331) | 2 | Wired LAN | `192.168.2.0/25` | `192.168.2.1` |
+| IT Solution (4331) | 3 | Wireless LAN | `192.168.2.128/25` | `192.168.2.254` |
 
-### WAN and loopback
+### WAN and Loopback
 
-| Device | Interface | IP address | Subnet mask | Network |
-|---|---|---|---|---|
-| Gateway Router(2811) | `S0/1/0` | `16.245.239.1` | `255.255.255.252` | `16.245.239.0/30` |
-| ISP Router(4331) | `S0/1/0` | `16.245.239.2` | `255.255.255.252` | `16.245.239.0/30` |
-| ISP Router (4331)| `S0/1/1` | `16.245.239.5` | `255.255.255.252` | `16.245.239.4/30` |
-| IT Solution Router (4331)| `S0/1/1` | `16.245.239.6` | `255.255.255.252` | `16.245.239.4/30` |
-| ISP Router (4331) | `Loopback0` | `1.1.1.1` | `255.255.255.255` | `1.1.1.1/32` |
+| Device | Interface | IP address | Network |
+|---|---|---|---|
+| Gateway Router (2811) | `S0/1/0` | `16.245.239.1/30` | `16.245.239.0/30` |
+| ISP Router (4331) | `S0/1/0` | `16.245.239.2/30` | `16.245.239.0/30` |
+| ISP Router (4331) | `S0/1/1` | `16.245.239.5/30` | `16.245.239.4/30` |
+| IT Solution Router (4331) | `S0/1/1` | `16.245.239.6/30` | `16.245.239.4/30` |
+| ISP Router (4331) | `Loopback0` | `1.1.1.1/32` | `1.1.1.1/32` |
 
-## VLAN overview
+## 🛣️ Static Routing
 
-| Site | VLAN | Purpose | Subnet |
-|---|---:|---|---|
-| Gateway(2811) | 2 | Data | `192.168.1.0/24` |
-| Gateway(2811) | 3 | VoIP | `192.168.0.0/24` |
-| IT Solution (4331)| 2 | Wired LAN | `192.168.2.0/25` |
-| IT Solution (4331)| 3 | Wireless LAN | `192.168.2.128/25` |
+The edge routers need only a **default route** toward the ISP; the ISP router holds the specific **static routes** back to each site.
 
+**Gateway Router** — everything unknown goes to the ISP:
 
-## Static routing overview
+```cisco
+ip route 0.0.0.0 0.0.0.0 16.245.239.2
+```
 
-Static routes provide reachability between the site LANs through the ISP router:
+**IT Solution Router** — same idea, other side:
 
-- **Gateway Router(2811):** routes to the IT Solution networks through the ISP Router at `16.245.239.2`.
-- **IT Solution Router(4331):** routes to the Gateway networks through the ISP Router at `16.245.239.5`.
-- **ISP Router(4331):** routes the Gateway LAN networks through `16.245.239.1` and the IT Solution LAN networks through `16.245.239.6`.
-- The ISP `Loopback0` address (`1.1.1.1/32`) can be used as an additional reachability test.
+```cisco
+ip route 0.0.0.0 0.0.0.0 16.245.239.5
+```
 
-##Troubleshooting
-1. show ip interface brief: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/10-interface.png">interface</a>
+**ISP Router** — specific routes to both sites' LANs:
 
-2. show ip route static: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/03-Gateway_Routing_Table.png">1. Gateway</a>, 
-<a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/04-ISP-Routing-Table.png">2. ISP</a>, 
-<a href="https://github.com/Lakpa510/Three-Router_Static_Lab/blob/main/Screeshots/05-IT_Solution-Routing-Table.png">3. IT_Solution</a>
-3. ping (destination ip): <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/06-ping-success-to-loopback.png">ping</a>
-4. show vlan brief: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/08-switch1-vlan.png">1. switch1</a>, <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/09-switch2-vlan.png">2. switch2</a>
-5. show interface trunk: <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/11-switch1-interface.png">1. switch1</a>, <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/12-switch2-interface.png">2. switch2</a>
-6. VoIP communication (endpoint number: 2001, 2002): <a href="https://github.com/Lakpa510/Three_Router_Static_Lab/blob/main/Screeshots/07-VoIP-Phone-Connection.png">voip connection</a>
+```cisco
+ip route 192.168.0.0 255.255.255.0   16.245.239.1
+ip route 192.168.1.0 255.255.255.0   16.245.239.1
+ip route 192.168.2.0 255.255.255.128 16.245.239.6
+ip route 192.168.2.128 255.255.255.128 16.245.239.6
+```
 
-##Route Summarization:
-- Gateway site: 192.168.0.0/24 and 192.168.1.0/24
-  summarized as 192.168.0.0/23
-- IT Solution site: 192.168.2.0/25 and 192.168.2.128/25
-  summarized as 192.168.2.0/24
+### Route Summarization
 
+Each site's networks summarize into a single route:
 
-🛠️ Lab Environment
-Simulator: Cisco Packet Tracer
-Router Model: Cisco 2811, 4331
-Routing: Static Routing
-Addressing: IPv4
-Switching: VLAN and 802.1Q
-Network Architecture: Three-Router Enterprise Topology
+| Site | Networks | Summary route |
+|---|---|---|
+| Gateway | `192.168.0.0/24` + `192.168.1.0/24` | `192.168.0.0/23` |
+| IT Solution | `192.168.2.0/25` + `192.168.2.128/25` | `192.168.2.0/24` |
 
-⚠️ Disclaimer
+With summarization, the ISP router's four static routes collapse to two:
 
-This project is developed for educational purposes and CCNA-level networking practice using Cisco Packet Tracer.
+```cisco
+ip route 192.168.0.0 255.255.254.0 16.245.239.1
+ip route 192.168.2.0 255.255.255.0 16.245.239.6
+```
 
-The WAN addresses are used in a simulated environment and do not represent an actual ISP-assigned public network deployment.
+## 🔍 Verification & Troubleshooting
 
-<p align="center">
-<b>Network Engineering | Cisco | CCNA | Routing & Switching</b>
-</p>
+```cisco
+show ip interface brief
+show ip route static
+show vlan brief
+show interfaces trunk
+ping <destination-ip>
+```
 
-<p align="center">
-<i>Learn. Configure. Verify. Troubleshoot.</i>
-</p>
+<div align="center">
 
+<img src="./Screeshots/ping%20test.png" width="760" alt="End-to-end ping test across the three-router static lab"/>
+
+*End-to-end ping test — site to site through the ISP router.*
+
+<img src="./Screeshots/interface%20summary.png" width="760" alt="Interface summary showing interface status and IP addresses"/>
+
+*Interface summary — status and addressing at a glance.*
+
+</div>
+
+<details>
+<summary><b>📸 More verification screenshots</b></summary>
+
+<br/>
+
+<div align="center">
+
+<img src="./Screeshots/Gateway%20route.png" width="680" alt="Gateway router static and default routes"/>
+
+*Gateway Router — default route toward the ISP.*
+
+<img src="./Screeshots/ISP%20Route.png" width="680" alt="ISP router static routes to both sites"/>
+
+*ISP Router — static routes to both sites.*
+
+<img src="./Screeshots/IT_Solution%20Route.png" width="680" alt="IT Solution router default route"/>
+
+*IT Solution Router — default route toward the ISP.*
+
+<img src="./Screeshots/switch1%20vlan.png" width="680" alt="Switch 1 VLAN brief output"/>
+
+*Switch 1 — VLANs.*
+
+<img src="./Screeshots/switch1%20trunk.png" width="680" alt="Switch 1 trunk interface output"/>
+
+*Switch 1 — 802.1Q trunk.*
+
+<img src="./Screeshots/switch2%20vlan.png" width="680" alt="Switch 2 VLAN brief output"/>
+
+*Switch 2 — VLANs.*
+
+<img src="./Screeshots/switch2%20trunk.png" width="680" alt="Switch 2 trunk interface output"/>
+
+*Switch 2 — 802.1Q trunk.*
+
+<img src="./Screeshots/voip%20connection.png" width="680" alt="VoIP phone call connected between endpoints 2001 and 2002"/>
+
+*VoIP call connected (extensions 2001 ↔ 2002).*
+
+<img src="./Screeshots/wired%20and%20wireless%20end%20devices.png" width="680" alt="Wired and wireless end devices at the IT Solution site"/>
+
+*IT Solution site — wired and wireless end devices.*
+
+</div>
+
+</details>
+
+## 📂 Repository Structure
+
+```text
+├── configurations/     Router and switch configuration files
+├── Docs/               IPv4 addressing and VLAN design document
+├── Screeshots/         Verification screenshots (ping, routes, VLANs, trunks, VoIP)
+├── Topology/           Packet Tracer lab file (.pkt)
+└── README.md
+```
+
+## ✅ Key Learning Outcomes
+
+- [x] Enterprise network design and implementation
+- [x] Cisco router and switch configuration
+- [x] VLAN segmentation and inter-VLAN routing (Router-on-a-Stick)
+- [x] IPv4 subnetting and route summarization
+- [x] Point-to-point serial WAN connectivity
+- [x] Static and default route configuration
+- [x] Network verification and troubleshooting with Cisco IOS
+
+## 🛠️ Lab Environment
+
+| Item | Detail |
+|---|---|
+| Simulator | Cisco Packet Tracer |
+| Routers | Cisco 2811, Cisco 4331 |
+| Switches | Cisco 2960 |
+| Routing | Static + default routing |
+| Addressing | IPv4 |
+| Switching | VLAN + IEEE 802.1Q trunking |
+
+> [!NOTE]
+> This project was built for educational purposes and CCNA-level networking practice in Cisco Packet Tracer. The WAN addresses are used in a simulated environment and do not represent an actual ISP-assigned public network.
+
+---
+
+<div align="center">
+
+*Learn. Configure. Verify. Troubleshoot.*
+
+**[Lakpa Sherpa](https://github.com/Lakpa510)** · Aspiring Network Engineer | IT Support Technician
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22C55E,55:0EA5E9,100:0B1220&height=100&section=footer" width="100%"/>
+
+</div>
